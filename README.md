@@ -1,334 +1,344 @@
-# Knowledge Extraction AI Agent
+# Knowledge Extraction Tool - V2
 
-The development of this application is described in detail in the following article: [Building a Generic Knowledge Extraction AI Agent that Allows the Creation of Flexible, Organization-Specific Use Cases](https://medium.com/data-science-collective/building-a-generic-knowledge-extraction-ai-agent-that-allows-the-creation-of-flexible-586d6a1b1499)
+An AI-powered knowledge extraction tool that extracts key information from documents using Large Lnaguage Models (LLMs). The tool supports dynamic Pydantic model generation, document parsing with multiple parsing methods, and three distinct extraction workflows for different complexity levels.
 
-## Overview
+![Knowledge Extraction Tool Overview](assets/image.png)
 
-The **Knowledge Extraction AI Agent** is a powerful, generic AI-powered application that allows organizations to create their own knowledge extraction use cases without requiring any coding expertise. This intelligent system automatically generates sophisticated Pydantic data models based on plain language descriptions of extraction requirements, making structured data extraction accessible to non-technical users.
+## ✨ Key Features
 
-![Application Overview](images/image2.png)
+### 🤖 **AI-Powered Configuration**
+- **Text Description Mode**: Natural language interface - describe what you want to extract in plain English
+- **Field-by-Field Mode**: Traditional manual configuration with intuitive UI controls
+- **Auto Model Generation**: Converts configurations into production-ready Pydantic models and extraction prompts
+- **Multi-AI Support**: Choose between Claude (Sonnet-4), OpenAI (GPT-4.1), or Azure OpenAI
 
-### Key Features
+### 📄 **Advanced Document Parsing**
+- **Fast Parser**: PyMuPDF (PDF) + python-docx (DOCX) for speed (~5 seconds)
+- **AI-Powered Parser**: Docling with layout detection, table extraction, and OCR (Requires a CUDA-enabled GPU for faster processing)
+- **Automatic Format Detection**: Handles various document layouts and structures
+- **Batch Processing**: Process multiple documents simultaneously
 
-🤖 **No-Code Model Generation**: Describe your extraction needs in plain language, and the AI automatically creates optimized Pydantic models  
-🔒 **Azure Integration**: Secure data processing through Microsoft Azure endpoints for confidential organizational documents  
-📋 **Multi-Format Support**: Extract data from PDF, DOCX, and DOC documents  
-⚡ **Dual AI Engine**: Choose between Claude AI and OpenAI GPT models for both model generation and data extraction  
-🎯 **Context-Aware Extraction**: Specify extraction purpose and document types for enhanced accuracy  
-📊 **Multiple Export Formats**: Download results in Excel, CSV, or JSON formats  
-🔧 **Reusable Configurations**: Save and reuse extraction models across different document batches
+### 🎯 **Three Extraction Cases**
 
-## Why Choose This Solution?
+#### **Case 0: Single-Type Documents**
+Standard extraction for homogeneous document batches
+- Resume processing
+- Invoice extraction  
+- Research paper analysis
+- Business report processing
 
-### For Organizations
-- **Confidentiality**: Azure endpoint integration ensures your sensitive documents are processed securely within Microsoft's enterprise infrastructure
-- **Scalability**: Process individual documents or entire folders with batch extraction capabilities
-- **Compliance**: Maintain data governance standards with on-premises-style security through Azure
-- **Cost-Effective**: Eliminate the need for custom development teams or expensive data extraction solutions
+#### **Case 1: Multi-Type Classification**
+Intelligent document classification and routing
+- Mixed document batches (resumes + offer letters + contracts)
+- AI-powered content analysis for classification
+- Parallel extraction with type-specific templates
+- Automatic routing to appropriate extractors
 
-### For Technical Teams
-- **Rapid Deployment**: Get extraction pipelines running in minutes, not weeks
-- **Model Flexibility**: Dynamic Pydantic model generation adapts to any extraction schema
-- **API Integration Ready**: Built with modular architecture for easy integration into existing workflows
-- **Extensible Framework**: Add new document types and extraction methods with minimal effort
+#### **Case 2: Hierarchical Extraction**
+Multi-stage extraction with cross-document relationships
+- Purchase Orders → Bill of Materials linking
+- Medical lab reports with patient ID relationships
+- Sequential stage processing
+- Cross-reference validation and consolidation
 
-## Application Workflow
+### 🔧 **Template System**
+- **Pre-built Use Cases**: Ready-to-use templates for common scenarios
+- **Save & Reuse**: Convert any configuration into a reusable template
+- **Template Library**: AI Consultancy Reports, Lab Report Extraction, PO Processing, Resume Analysis
+- **Easy Customization**: Load, modify, and improve existing templates
 
-### 1. Configuration Phase
-1. **Use Case Definition**: Name your extraction project (e.g., "Resume Analysis", "Invoice Processing")
-2. **Field Specification**: Describe what data you want to extract using natural language
-3. **Model Generation**: AI automatically creates optimized Pydantic models with proper validation
-4. **Context Configuration**: Set extraction purpose, document types, and custom instructions
-5. **Configuration Persistence**: Save your setup for future use across document batches
+### 📊 **Export & Integration**
+- **Multiple Formats**: Excel (.xlsx), CSV, JSON export
+- **Structured Output**: Validated data with Pydantic type checking
+- **Batch Results**: Process and export hundreds of documents
+- **Timestamp Tracking**: Automatic result file naming with timestamps
 
-### 2. Extraction Phase
-1. **Configuration Loading**: Select from saved extraction configurations
-2. **Document Selection**: Upload files individually or select entire folders
-3. **Model Selection**: Choose between Claude AI and OpenAI for extraction processing
-4. **Security Configuration**: Enable Azure endpoint for confidential document processing
-5. **Batch Processing**: Extract data from multiple documents simultaneously
-6. **Results Export**: Download structured data in your preferred format
+### 🔒 **Enterprise Features**
+- **Azure OpenAI Integration**: Enterprise-grade AI with data residency
+- **API Key Management**: Secure .env-based configuration
+- **Error Handling**: Robust fallback mechanisms
+- **Logging**: Comprehensive activity tracking
+- **Validation**: Automatic data type checking and validation
 
-### 3. Model Architecture
-
-The application uses a sophisticated three-layer architecture:
-
-- **Presentation Layer**: Streamlit-based web interface for intuitive user interaction
-- **Processing Layer**: AI-powered model generation and document parsing engines
-- **Data Layer**: Dynamic Pydantic model creation with validation and structured output
-
-## Installation
+## 🚀 Quick Start
 
 ### Prerequisites
+- Python 3.12+
+- API keys for Claude and/or OpenAI
 
-- Python 3.8 or higher
-- Required API keys (see Configuration section)
+### Installation
 
-### Quick Start
-
-1. **Clone the Repository**
-   ```bash
-   git clone https://github.com/umairalipathan1980/A-Generic-Knowledge-Extraction-AI-Agent.git
-   cd A-Generic-Knowledge-Extraction-AI-Agent
-   ```
-
-2. **Create Virtual Environment**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\\Scripts\\activate
-   ```
-
-3. **Install Dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Configure Environment Variables**
-   ```bash
-   cp .env.example .env
-   # Edit .env file with your API keys (see Configuration section)
-   ```
-
-5. **Launch Application**
-   ```bash
-   streamlit run ui_app.py
-   ```
-
-6. **Access Interface**
-   Open your browser to `http://localhost:8501`
-
-## Configuration
-
-### API Keys Setup
-
-Create a `.env` file in the project root with the following variables:
-
-```env
-# Claude AI Configuration
-CLAUDE_API_KEY=your_claude_api_key_here
-
-# OpenAI Configuration (Standard)
-OPENAI_API_KEY=your_openai_api_key_here
-
-# Azure OpenAI Configuration (Optional - for secure processing)
-AZURE_API_KEY=your_azure_openai_api_key_here
+1. **Clone the repository**
+```bash
+git clone https://github.com/umairalipathan1980/Generic-Knowledge-Extraction-Tool-with-Multiple-Extractors.git
+cd Generic-Knowledge-Extraction-Tool-with-Multiple-Extractors
 ```
 
-### API Key Acquisition
+2. **Set up environment**
+```bash
+# Run automated setup
+./setup.sh
 
-1. **Claude AI**: Get your API key from [Anthropic Console](https://console.anthropic.com/)
-2. **OpenAI**: Obtain your API key from [OpenAI Platform](https://platform.openai.com/api-keys)
-3. **Azure OpenAI**: Contact your Azure administrator or set up through [Azure Portal](https://portal.azure.com/)
-
-### Azure Endpoint Configuration
-
-For organizations requiring secure document processing:
-
-1. **Enable Azure Processing**: Toggle "Use Microsoft Azure Endpoint" in the application interface
-2. **Model Compatibility**: Azure mode requires OpenAI models for extraction (Claude can still be used for model generation)
-3. **Security Benefits**: Documents are processed within Microsoft's enterprise infrastructure
-4. **Compliance**: Meets enterprise security and data governance requirements
-
-## Usage Guide
-
-### Creating Your First Extraction Model
-
-1. **Navigate to Configuration Tab**
-2. **Define Use Case**:
-   - Enter a descriptive name (e.g., "Employee Resume Analysis")
-   - Add a brief description of what you're extracting
-   - Specify the main model name (auto-generated or custom)
-
-3. **Configure Extraction Fields (Example)**:
-   ```
-   Field Name: "name"
-   Field Description: "name of the person in resume"
-   Categories/Classes (Optional): [Leave empty for simple text]
-   Data Type: str
-   
-   Field Name: "skills" 
-   Field Description: "person's skillset"
-   Categories/Classes (Optional): [Leave empty for simple text or write a comma separated list of specific skills you want to extract]
-   Data Type: str
-   
-   Field Name: "Industry"
-   Field Description: "industry or domain the person belongs to"
-   Categories/Classes (Optional): [You can mention a list of categories you want to extract, e.g., Healthcare & wellbeing, Automotive, Construction, ...]
-
-
-   Field Name: "Education"
-   Field Description: "person's highest education"
-   Categories/Classes (Optional): [[You can mention a list of categories you want to extract, e.g., Bachelors, Masters, PhD, ...]
-
-   ```
-
-4. **Set Model Preferences**:
-   - **Model Generation**: Choose between Claude or OpenAI for creating Pydantic models
-   - **Extraction Engine**: Select the AI model for document processing
-   - **Azure Integration**: Enable for secure organizational document processing
-
-5. **Save Configuration**: Your model is now ready for use across multiple document batches
-
-### Running Extractions
-
-1. **Load Saved Configuration**: Select from your previously created models
-2. **Specify Extraction Context**:
-   - **Purpose**: "Extract candidate information for hiring pipeline"
-   - **Document Type**: "Resumes and CVs"
-   - **Custom Instructions**: "Focus on recent experience and technical skills"
-
-3. **Select Documents**:
-   - **Individual Upload**: Choose specific PDF/DOCX files
-   - **Folder Processing**: Select entire directories for batch processing
-
-4. **Execute Extraction**: Click "Start Extraction" and monitor progress
-5. **Download Results**: Export data in Excel, CSV, or JSON format
-
-### Advanced Features
-
-#### Custom Field Types
-- **String Fields**: Names, descriptions, free-text responses
-- **Enumerated Fields**: Predefined categories with validation
-- **List Fields**: Multiple values (skills, locations, etc.)
-- **Numeric Fields**: Integers, floats with validation ranges
-
-#### Batch Processing
-- Process hundreds of documents simultaneously
-- Progress tracking and error handling
-- Automatic retry mechanisms for failed extractions
-
-#### Result Management
-- Structured data validation using generated Pydantic models
-- Error reporting and fallback handling
-- Metadata preservation (file names, processing timestamps)
-
-## Project Structure
-
-```
-knowledge-extraction-agent/
-├── README.md                 # Comprehensive project documentation
-├── .env.example             # Environment variables template
-├── setup.sh                 # Linux/Mac setup script
-├── setup.bat                # Windows setup script
-├── requirements.txt         # Python dependencies
-├── ui_app.py                # Main Streamlit web application
-├── model_generator.py       # AI-powered Pydantic model generation
-├── claude_extractor.py      # Claude AI extraction engine
-├── openai_extractor.py      # OpenAI extraction engine
-├── document_parser.py       # Multi-format document processing
-├── claude_client.py         # Claude API client
-├── openai_client.py         # OpenAI API client
-├── Use-cases/               # Saved extraction configurations
-│   ├── Use_Case_1/          # Example extraction configuration
-│   │   ├── config.json      # Use case configuration
-│   │   ├── models.py        # Generated Pydantic models
-│   │   └── prompt.py        # Generated extraction prompts
-│   ├── Use_Case_2/          # Another example configuration
-│   │   ├── config.json      # Use case configuration
-│   │   ├── models.py        # Generated Pydantic models
-│   │   └── prompt.py        # Generated extraction prompts
-│   └── Use_Case_N/          # Additional configurations...
-│       ├── config.json      # Use case configuration
-│       ├── models.py        # Generated Pydantic models
-│       └── prompt.py        # Generated extraction prompts
-└── images/                  # Documentation images and assets
+# Or manually:
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-### Key Files Explained
+3. **Configure API keys**
+```bash
+# Copy environment template
+cp .env.example .env
 
-- **`ui_app.py`**: Main Streamlit web interface for configuration and extraction
-- **`model_generator.py`**: Core AI engine that generates Pydantic models from plain language descriptions
-- **`*_extractor.py`**: AI-powered extraction engines supporting both Claude and OpenAI
-- **`*_client.py`**: API clients for Claude and OpenAI services
-- **`document_parser.py`**: Handles parsing of PDF, DOCX, and DOC files
-- **`Use-cases/*/config.json`**: Persistent storage of extraction configurations
-- **`Use-cases/*/models.py`**: Auto-generated Pydantic models for data validation
-- **`Use-cases/*/prompt.py`**: Auto-generated extraction prompts with embedded models
-- **`.env.example`**: Template for API keys and environment variables
-- **`setup.*`**: Automated setup scripts for different operating systems
+# Edit .env with your API keys. You can use a single LLM for all tasks
+CLAUDE_API_KEY=your_claude_key_here
+OPENAI_API_KEY=your_openai_key_here
+AZURE_API_KEY=your_azure_openai_key_here  # Optional
+```
 
-## Example Use Cases
+4. **Launch the application**
+```bash
+streamlit run ui_app.py
+```
 
-### Business Applications
-- **HR & Recruitment**: Resume parsing, candidate evaluation, skills assessment
-- **Financial Services**: Invoice processing, contract analysis, compliance reporting
-- **Legal**: Document review, clause extraction, regulatory analysis
-- **Healthcare**: Medical record analysis, insurance claim processing
-- **Research**: Academic paper analysis, literature reviews, data synthesis
+The application will open in your browser at `http://localhost:8501`
 
-### Technical Applications
-- **Data Migration**: Legacy system data extraction and transformation
-- **Content Management**: Document classification and metadata extraction
-- **Compliance Monitoring**: Regulatory document analysis and reporting
-- **Knowledge Management**: Information extraction from organizational documents
+## 📖 Usage Guide
 
-## Processing With Azure Endpoint
+### Basic Workflow
 
-### Current Azure Integration
+1. **Choose Configuration Mode**
+   - **Text Description**: Describe extraction requirements in natural language
+   - **Field-by-Field**: Manually define each field with types and descriptions (only works for Case 0)
 
-### Azure OpenAI Benefits
-- **Enterprise Security**: SOC 2 Type II compliance and enterprise-grade security
-- **Data Residency**: Control over data location and processing boundaries
-- **Integration**: Seamless integration with existing Microsoft infrastructure
-- **Compliance**: Meets regulatory requirements for sensitive document processing
+2. **Select Extraction Case**
+   - **Case 0**: Single document type (resumes, invoices, etc.)
+   - **Case 1**: Mixed document types in one batch
+   - **Case 2**: Multi-stage hierarchical extraction
 
-This application currently supports **OpenAI models with Azure endpoint** when the Azure option is selected. Unlike GPT-* models, **Claude is not part of Azure OpenAI Service**. When you enable the Azure endpoint:
+3. **Configure Parsing**
+   - **Fast Parsing**: Quick text extraction (recommended for most use cases)
+   - **Docling Parsing**: AI-powered layout analysis (for complex documents)
 
-- **Model Generation**: Can use Claude (direct Anthropic API) or OpenAI (through Azure)
-- **Data Extraction**: Limited to OpenAI models only (through Azure OpenAI Service)
-- **Security**: Documents are processed within Microsoft's enterprise infrastructure
+4. **Generate Models**
+   - AI automatically creates Pydantic models and extraction prompts
+   - Review and validate generated fields
+   - Save as reusable template
 
-### Extending Claude Support with Azure
+5. **Process Documents**
+   - Upload documents (PDF, DOCX, DOC)
+   - Select AI model (Claude or OpenAI)
+   - Execute extraction
+   - Download results in Excel/CSV/JSON
 
-Unlike GPT-* models, Claude is not part of Azure OpenAI Service. However, you can integrate Claude separately, for example, using Azure Functions, Logic Apps, or third-party platforms like Pipedream or n8n that bridge Azure + Anthropic APIs. ou can also configure an external model endpoint in Databricks, pointing to Claude hosted externally (e.g., Anthropic API), and treat it like an OpenAI‑style model.
+### Example: Text Description Mode
 
-## Troubleshooting
+```
+"Extract information from business consultancy reports including company name, 
+industry sector, annual revenue, number of employees, key recommendations, 
+implementation timeline, and priority level (high/medium/low)."
+```
 
-### Common Issues
+The AI will automatically:
+- Identify 7 fields to extract
+- Determine appropriate data types
+- Generate Pydantic validation models
+- Create optimized extraction prompts
+- Save everything as a reusable template
 
-**Model Generation Failures**
-- Ensure API keys are correctly configured in `.env`
-- Check field descriptions are clear and specific
-- Verify internet connectivity for AI model access
+## 🗂 Project Structure
 
-**Extraction Errors**
-- Confirm document formats are supported (PDF, DOCX, DOC)
-- Check document quality and text extractability
-- Review extraction context for clarity
+```
+generic-knowledge-extraction-tool/
+├── 📱 UI & Main Application
+│   └── ui_app.py                    # Streamlit web interface (main entry point)
+│
+├── 🤖 AI Client Layer
+│   └── ai/
+│       ├── clients/
+│       │   ├── claude_client.py     # Claude API integration
+│       │   └── openai_client.py     # OpenAI/Azure API integration
+│       └── extractors/
+│           ├── claude_extractor.py  # Claude extraction logic
+│           └── openai_extractor.py  # OpenAI extraction logic
+│
+├── ⚙️ Core Processing
+│   ├── core/
+│   │   ├── model_generator.py       # Dynamic Pydantic model generation
+│   │   ├── text_description_parser.py # Natural language → field configs
+│   │   └── text_description_client.py # Text processing client
+│   └── parsers/
+│       ├── document_parser.py       # Fast document parsing (PyMuPDF + docx)
+│       └── docling_parser.py        # AI-powered parsing with layout detection
+│
+├── 🎯 Advanced Extraction Cases
+│   └── extraction/
+│       ├── case1_classifier.py      # Multi-type document classification
+│       └── hierarchical/            # Case 2: Multi-stage extraction
+│           ├── case2_main.py        # Main orchestrator
+│           ├── case2_strategy_generator.py # AI strategy planning
+│           ├── case2_extractor.py   # Sequential extraction
+│           ├── case2_core.py        # Core data structures
+│           ├── case2_ai_adapter.py  # AI client adaptation
+│           └── case2_model_generator.py # Hierarchical model generation
+│
+├── 📚 Template Library
+│   └── templates/
+│       ├── AI_Consultancy_Reports/ # Business consultancy templates
+│       ├── PODataExtraction/       # Purchase order processing (hierarchical)
+│       ├── Procurement/            # Single-type procurement
+│       └── Procurement_MultiType/  # Multi-type procurement
+│
+├── 🛠️ Utilities & Configuration
+│   ├── utils/
+│   │   ├── messaging_system.py     # Progress tracking and notifications
+│   │   └── prompts/                # Prompt templates
+│   ├── data/                       # Sample documents for testing
+│   ├── docs/                       # Documentation
+│   ├── assets/                     # Images and static files
+│   ├── requirements.txt            # Python dependencies
+│   └── README.md                   # Project documentation
+```
 
-**Azure Endpoint Issues**
-- Verify Azure API key configuration
-- Ensure OpenAI model selection for extraction phase
-- Check network connectivity to Azure services
+## 🔧 Configuration
 
-### Performance Optimization
+### Environment Variables
 
-**Large Document Processing**
-- Use batch processing for multiple documents
-- Enable progress monitoring for long-running extractions
-- Consider document pre-processing for complex layouts
+Create a `.env` file in the project root:
 
-**Memory Management**
-- Process documents in smaller batches if memory constraints occur
-- Monitor system resources during large-scale extractions
+```bash
+# Required: At least one AI provider
+CLAUDE_API_KEY=your_anthropic_key_here
+OPENAI_API_KEY=your_openai_key_here
 
-## Contributing
+# Optional: Azure OpenAI (enterprise)
+AZURE_API_KEY=your_azure_key_here
+AZURE_ENDPOINT=your_azure_endpoint
+AZURE_DEPLOYMENT_NAME=your_deployment_name
 
-We welcome contributions to improve the Knowledge Extraction AI Agent! Please see our contribution guidelines:
+# Optional: Logging
+LOG_LEVEL=INFO
+```
 
-1. **Fork the Repository**
-2. **Create Feature Branch**: `git checkout -b feature/your-feature-name`
-3. **Commit Changes**: `git commit -m 'Add some feature'`
-4. **Push to Branch**: `git push origin feature/your-feature-name`
-5. **Submit Pull Request**
+### Supported Document Types
+- **PDF**: All versions including scanned documents
+- **DOCX**: Microsoft Word documents
+- **DOC**: Legacy Word documents (with conversion)
+
+### AI Model Options
+- **Claude**: claude-sonnet-4 - Excellent for complex extractions
+- **OpenAI**: GPT-4.1 - Strong general-purpose performance
+- **Azure OpenAI**: Enterprise deployment with data residency
+
+## 📊 Use Cases & Examples
+
+### Business Documents
+- **Consultancy Reports**: Company analysis, recommendations, financials
+- **Contracts**: Terms, dates, parties, obligations
+- **Proposals**: Scope, timeline, pricing, deliverables
+
+### Technical Documents
+- **Research Papers**: Authors, methodology, findings, citations
+- **Technical Specifications**: Requirements, parameters, compliance
+- **Lab Reports**: Test results, measurements, analysis
+
+### Administrative Documents
+- **Resumes**: Contact info, experience, education, skills
+- **Invoices**: Billing details, line items, taxes, totals
+- **Purchase Orders**: Items, quantities, suppliers, delivery dates
+
+### Complex Hierarchical Cases
+- **Medical Records**: Patient info → Test categories → Individual results
+- **Procurement Workflows**: PO headers → Line items → BOM specifications
+- **Financial Reports**: Company overview → Department breakdown → Line items
+
+## 🎯 Advanced Features
+
+### Hierarchical Extraction (Case 2)
+
+For complex multi-document workflows:
+
+1. **Strategy Generation**: AI analyzes your description and creates extraction stages
+2. **Model Generation**: Separate Pydantic models for each stage
+3. **Sequential Processing**: Documents processed in dependency order
+4. **Relationship Mapping**: Cross-document linking via key fields
+5. **Consolidation**: Final unified output with all relationships
+
+Example workflow:
+```
+Stage 1: Extract PO headers → Material Numbers
+Stage 2: Extract BOM details → Match via Material Number
+Stage 3: Consolidate → Enriched PO items with technical specs
+```
+
+### Template Management
+
+- **Save Configurations**: Convert any setup into a reusable template
+- **Template Library**: Browse and load pre-built templates
+- **Easy Modification**: Update existing templates with new fields
+- **Version Control**: Track template changes and improvements
+
+### Batch Processing
+
+- Process hundreds of documents in a single session
+- Mixed document types automatically classified and routed
+- Parallel extraction for maximum performance
+- Consolidated results with individual document tracking
+
+## 🔒 Security & Privacy
+
+- **Local Processing**: All document parsing happens locally
+- **API Security**: Secure key management via environment variables
+- **Data Validation**: Pydantic models ensure data integrity
+- **Azure Support**: Enterprise-grade AI with data residency guarantees
+
+## 🛠 Development
+
+### Adding New Use Cases
+
+1. Use Text Description Mode to describe your extraction requirements
+2. Generate and validate the configuration
+3. Test with sample documents
+4. Save as template for reuse
+
+### Extending Functionality
+
+The modular architecture supports easy extension:
+- Add new AI providers in the client layer
+- Implement custom parsers for specialized document types
+- Create domain-specific validation rules
+- Build custom export formats
+- More efficient (Pydantic) model generation
 
 
-## Support
+## 📄 License
 
-For support and questions:
-- **Issues**: [GitHub Issues](https://github.com/umairalipathan1980/A-Generic-Knowledge-Extraction-AI-Agent/issues)
-- **Documentation**: [Wiki](https://github.com/umairalipathan1980/A-Generic-Knowledge-Extraction-AI-Agent/wiki)
-- **Community**: [Discussions](https://github.com/umairalipathan1980/A-Generic-Knowledge-Extraction-AI-Agent/discussions)
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+
+## 🔄 Version History
+
+### V2.0 (Current)
+- Complete rewrite with three extraction cases
+- Text Description Mode for natural language configuration
+- Hierarchical extraction for complex workflows
+- Multi-AI provider support (Claude, OpenAI, Azure)
+- Advanced document parsing with Docling integration
+- Template system for reusable configurations
+
+### V1.x
+- Basic extraction functionality
+- Single document type processing
+- Manual field configuration only
+
 ---
 
-**Ready to transform your document processing workflow? Get started in minutes with the Knowledge Extraction AI Agent!**
+**Built with ❤️ using Streamlit, Pydantic, and state-of-the-art AI models**

@@ -1,23 +1,22 @@
 # Core Data Processing
-pandas>=2.0.0
-openpyxl>=3.1.0
+pandas
+openpyxl
 
-# Pydantic for data validation
-pydantic>=2.0.0
+# Data Validation & Models
+pydantic
+typing-extensions
 
 # AI/ML APIs
-anthropic>=0.7.0
-openai>=1.0.0
+anthropic
+openai
 
-# Document parsing
-PyMuPDF>=1.23.0
-python-docx>=1.1.0
-
-# Environment management
-python-dotenv>=1.0.0
+# Document Parsing
+PyMuPDF
+python-docx
+docling  # Optional: Advanced document parsing with AI models
 
 # Web UI
-streamlit>=1.28.0
+streamlit
 
-# Logging and utilities
-typing-extensions>=4.0.0
+# Environment & Configuration
+python-dotenv
