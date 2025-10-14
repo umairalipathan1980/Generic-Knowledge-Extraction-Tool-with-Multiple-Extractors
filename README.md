@@ -2,6 +2,12 @@
 
 An AI-powered knowledge extraction tool that extracts key information from documents using Large Lnaguage Models (LLMs). The tool supports dynamic Pydantic model generation, document parsing with multiple parsing methods, and three distinct extraction workflows for different complexity levels.
 
+**This is Version 2 of the Generic Knowledge Extraction Tool** - A complete rewrite with enhanced capabilities, modular architecture, and three distinct extraction cases. 
+
+📖 **Read the article on Version 1**: [Building a Generic Knowledge Extraction AI Agent](https://medium.com/data-science-collective/building-a-generic-knowledge-extraction-ai-agent-that-allows-the-creation-of-flexible-586d6a1b1499)
+
+🔗 **Version 1**: [Original implementation](https://github.com/umairalipathan1980/A-Generic-Knowledge-Extraction-AI-Agent)
+
 ![Knowledge Extraction Tool Overview](assets/image.png)
 
 ## ✨ Key Features
