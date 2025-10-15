@@ -2,29 +2,31 @@
 
 An AI-powered knowledge extraction tool that extracts key information from documents using Large Lnaguage Models (LLMs). The tool supports dynamic Pydantic model generation, document parsing with multiple parsing methods, and three distinct extraction workflows for different complexity levels.
 
-**This is Version 2 of the Generic Knowledge Extraction Tool** - A complete rewrite with enhanced capabilities, modular architecture, and three distinct extraction cases. 
+**This is Version 2 of the Generic Knowledge Extraction Tool** - A version with enhanced capabilities, modular architecture, and three distinct extraction cases. 
 
-📖 **Read the article on Version 1**: [Building a Generic Knowledge Extraction AI Agent](https://medium.com/data-science-collective/building-a-generic-knowledge-extraction-ai-agent-that-allows-the-creation-of-flexible-586d6a1b1499)
+**Read the article on Version 1**: [Building a Generic Knowledge Extraction AI Agent](https://medium.com/data-science-collective/building-a-generic-knowledge-extraction-ai-agent-that-allows-the-creation-of-flexible-586d6a1b1499)
 
-🔗 **Version 1**: [Original implementation](https://github.com/umairalipathan1980/A-Generic-Knowledge-Extraction-AI-Agent)
+**Version 1**: [Original implementation](https://github.com/umairalipathan1980/A-Generic-Knowledge-Extraction-AI-Agent)
 
 ![Knowledge Extraction Tool Overview](assets/image.png)
 
+**See the demo video**: [Demo Video](https://www.youtube.com/watch?v=DfzbVcE7fRc&t=6s)
+
 ## ✨ Key Features
 
-### 🤖 **AI-Powered Configuration**
+### **AI-Powered Configuration**
 - **Text Description Mode**: Natural language interface - describe what you want to extract in plain English
 - **Field-by-Field Mode**: Traditional manual configuration with intuitive UI controls
 - **Auto Model Generation**: Converts configurations into production-ready Pydantic models and extraction prompts
 - **Multi-AI Support**: Choose between Claude (Sonnet-4), OpenAI (GPT-4.1), or Azure OpenAI
 
-### 📄 **Advanced Document Parsing**
+### **Advanced Document Parsing**
 - **Fast Parser**: PyMuPDF (PDF) + python-docx (DOCX) for speed (~5 seconds)
 - **AI-Powered Parser**: Docling with layout detection, table extraction, and OCR (Requires a CUDA-enabled GPU for faster processing)
 - **Automatic Format Detection**: Handles various document layouts and structures
 - **Batch Processing**: Process multiple documents simultaneously
 
-### 🎯 **Three Extraction Cases**
+### **Three Extraction Cases**
 
 #### **Case 0: Single-Type Documents**
 Standard extraction for homogeneous document batches
@@ -47,26 +49,26 @@ Multi-stage extraction with cross-document relationships
 - Sequential stage processing
 - Cross-reference validation and consolidation
 
-### 🔧 **Template System**
+### **Template System**
 - **Pre-built Use Cases**: Ready-to-use templates for common scenarios
 - **Save & Reuse**: Convert any configuration into a reusable template
 - **Template Library**: AI Consultancy Reports, Lab Report Extraction, PO Processing, Resume Analysis
 - **Easy Customization**: Load, modify, and improve existing templates
 
-### 📊 **Export & Integration**
+### **Export & Integration**
 - **Multiple Formats**: Excel (.xlsx), CSV, JSON export
 - **Structured Output**: Validated data with Pydantic type checking
 - **Batch Results**: Process and export hundreds of documents
 - **Timestamp Tracking**: Automatic result file naming with timestamps
 
-### 🔒 **Enterprise Features**
+### **Enterprise Features**
 - **Azure OpenAI Integration**: Enterprise-grade AI with data residency
 - **API Key Management**: Secure .env-based configuration
 - **Error Handling**: Robust fallback mechanisms
 - **Logging**: Comprehensive activity tracking
 - **Validation**: Automatic data type checking and validation
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 - Python 3.12+
@@ -109,7 +111,7 @@ streamlit run ui_app.py
 
 The application will open in your browser at `http://localhost:8501`
 
-## 📖 Usage Guide
+## Usage Guide
 
 ### Basic Workflow
 
@@ -152,14 +154,14 @@ The AI will automatically:
 - Create optimized extraction prompts
 - Save everything as a reusable template
 
-## 🗂 Project Structure
+## Project Structure
 
 ```
 generic-knowledge-extraction-tool/
-├── 📱 UI & Main Application
+├── UI & Main Application
 │   └── ui_app.py                    # Streamlit web interface (main entry point)
 │
-├── 🤖 AI Client Layer
+├── AI Client Layer
 │   └── ai/
 │       ├── clients/
 │       │   ├── claude_client.py     # Claude API integration
@@ -168,7 +170,7 @@ generic-knowledge-extraction-tool/
 │           ├── claude_extractor.py  # Claude extraction logic
 │           └── openai_extractor.py  # OpenAI extraction logic
 │
-├── ⚙️ Core Processing
+├── Core Processing
 │   ├── core/
 │   │   ├── model_generator.py       # Dynamic Pydantic model generation
 │   │   ├── text_description_parser.py # Natural language → field configs
@@ -177,7 +179,7 @@ generic-knowledge-extraction-tool/
 │       ├── document_parser.py       # Fast document parsing (PyMuPDF + docx)
 │       └── docling_parser.py        # AI-powered parsing with layout detection
 │
-├── 🎯 Advanced Extraction Cases
+├── Advanced Extraction Cases
 │   └── extraction/
 │       ├── case1_classifier.py      # Multi-type document classification
 │       └── hierarchical/            # Case 2: Multi-stage extraction
@@ -188,14 +190,14 @@ generic-knowledge-extraction-tool/
 │           ├── case2_ai_adapter.py  # AI client adaptation
 │           └── case2_model_generator.py # Hierarchical model generation
 │
-├── 📚 Template Library
+├── Template Library
 │   └── templates/
 │       ├── AI_Consultancy_Reports/ # Business consultancy templates
 │       ├── PODataExtraction/       # Purchase order processing (hierarchical)
 │       ├── Procurement/            # Single-type procurement
 │       └── Procurement_MultiType/  # Multi-type procurement
 │
-├── 🛠️ Utilities & Configuration
+├── Utilities & Configuration
 │   ├── utils/
 │   │   ├── messaging_system.py     # Progress tracking and notifications
 │   │   └── prompts/                # Prompt templates
@@ -206,7 +208,7 @@ generic-knowledge-extraction-tool/
 │   └── README.md                   # Project documentation
 ```
 
-## 🔧 Configuration
+## Configuration
 
 ### Environment Variables
 
@@ -236,7 +238,7 @@ LOG_LEVEL=INFO
 - **OpenAI**: GPT-4.1 - Strong general-purpose performance
 - **Azure OpenAI**: Enterprise deployment with data residency
 
-## 📊 Use Cases & Examples
+## Use Cases & Examples
 
 ### Business Documents
 - **Consultancy Reports**: Company analysis, recommendations, financials
@@ -258,7 +260,7 @@ LOG_LEVEL=INFO
 - **Procurement Workflows**: PO headers → Line items → BOM specifications
 - **Financial Reports**: Company overview → Department breakdown → Line items
 
-## 🎯 Advanced Features
+## Advanced Features
 
 ### Hierarchical Extraction (Case 2)
 
@@ -291,14 +293,14 @@ Stage 3: Consolidate → Enriched PO items with technical specs
 - Parallel extraction for maximum performance
 - Consolidated results with individual document tracking
 
-## 🔒 Security & Privacy
+## Security & Privacy
 
 - **Local Processing**: All document parsing happens locally
 - **API Security**: Secure key management via environment variables
 - **Data Validation**: Pydantic models ensure data integrity
 - **Azure Support**: Enterprise-grade AI with data residency guarantees
 
-## 🛠 Development
+## Development
 
 ### Adding New Use Cases
 
@@ -317,11 +319,11 @@ The modular architecture supports easy extension:
 - More efficient (Pydantic) model generation
 
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -330,7 +332,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 5. Open a Pull Request
 
 
-## 🔄 Version History
+## Version History
 
 ### V2.0 (Current)
 - Complete rewrite with three extraction cases
@@ -347,4 +349,3 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
-**Built with ❤️ using Streamlit, Pydantic, and state-of-the-art AI models**
